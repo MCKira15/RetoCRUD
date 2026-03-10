@@ -72,34 +72,31 @@ while(True):
         print("=" * ANCHO)
         print(" " * 10 + "ACTUALIZAR ALUMNO")
         print("=" * ANCHO)
-        
-        dni = input("Ingrese el DNI del alumno a actualizar/modificar: ")
-        if dni in dic_alumnos:
-            print(f"Datos Actuales del alumno \nNombre: {dic_alumnos[dni]["nombre"]} \nEmail: {dic_alumnos[dni]["email"]}")
-            
-            actualizar_nombre = input("Ingrese nuevo nombre o presione Enter para mantener actual: ")
-            actualizar_email = input("Ingrese nuevo email o presione Enter para mantener: ")
-            
-            if actualizar_nombre:
-                dic_alumnos[dni]["nombre"] = actualizar_nombre
-            if actualizar_email:
-                dic_alumnos[dni]['email'] = actualizar_email  
-            print("Datos actualizados de manera satisfactoria!!!")
+        codigo = input("Ingresar DNI del alumno: ")
+        if codigo in dic_alumnos:
+            print(f"Alumno encontrado: {dic_alumnos[codigo]["nombre"]}")
+            print(f"Ingrese nuevos datos para el alumno o presionar Enter para mantener datos: ")
+            nuevo_nombre = input(f"Ingrese nuevo nombre({dic_alumnos [codigo] ['nombre']}): ")
+            nuevo_email = input(f"Ingrese nuevo email({dic_alumnos [codigo] ['email']}): ")
+            if nuevo_nombre:
+                dic_alumnos [codigo] ['nombre'] = nuevo_nombre
+            if nuevo_email:
+                dic_alumnos [codigo] ['email'] = nuevo_email
+            print('Alumno actualizado ... ')
         else:
-            print("El DNI ingresado no existe dentro del sistema")
-    
+            print("Alumno no encontardo")
+            
     #Eliminar Alumno
     if opcion == 4:
         print("=" * ANCHO)
         print(" " * 10 + "ELIMINAR ALUMNO")
         print("=" * ANCHO)
-        
-        dni = input("Ingrese el DNI del alumno a eliminar: ")
-        if dni in dic_alumnos:
-            eliminar = dic_alumnos.pop(dni)
-            print(f"Se Eliminó de manear satisfactoria al alumno/a {eliminar["nombre"]}")
+        codigo = input("Ingrese DNI del alumno : ")
+        if codigo in dic_alumnos:
+            del dic_alumnos[codigo]
+            print('Alumno eliminado...')
         else:
-            print("El DNI ingresado no existe dentro del sistema")
+            print("Alumno no encontrado")
     
     #Salir del sistema
     if opcion == 5:
